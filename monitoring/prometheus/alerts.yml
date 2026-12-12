@@ -1,0 +1,58 @@
+# Aturan alert. Lihat statusnya di Prometheus -> menu Alerts (inactive / pending / firing).
+# severity: page = bangunkan orang (harus ditindak SEKARANG) | ticket = buat tiket, cek jam kerja.
+groups:
+  - name: house-prices
+    rules:
+      - alert: ApiDown
+        expr: up{job="house-prices-api"} == 0
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          summary: "Prometheus tidak bisa scrape API selama 30 detik (container mati / hang)"
+
+      - alert: ModelTidakDimuat
+        expr: absent(model_version_info == 1)
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "API hidup tapi tidak ada model @champion yang melayani (/predict menjawab 503)"
+
+      - alert: ErrorRateTinggi
+        expr: |
+          (sum(rate(api_requests_total{endpoint="/predict", status=~"5.."}[1m])) or vector(0))
+            / clamp_min(sum(rate(api_requests_total{endpoint="/predict"}[1m])), 1e-9) > 0.05
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "Lebih dari 5% request /predict gagal (5xx) selama 1 menit"
+
+      - alert: LatencyP95Lambat
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(api_request_latency_seconds_bucket{endpoint="/predict"}[5m]))) > 0.5
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "p95 latency /predict di atas 500 ms selama 2 menit"
+
+      - alert: DriftTahunBangun
+        expr: |
+          sum(rate(input_yearbuilt_sum[2m])) / sum(rate(input_yearbuilt_count[2m])) > 1990
+        for: 30s   # di produksi biasanya lebih lama (mis. 30m); dipendekkan supaya terlihat saat demo
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Rata-rata YearBuilt di request > 1990 (training ~1971): kemungkinan data drift"
+
+      - alert: DriftLuasBangunan
+        expr: |
+          sum(rate(input_grlivarea_sqft_sum[2m])) / sum(rate(input_grlivarea_sqft_count[2m])) > 1650
+        for: 30s
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Rata-rata GrLivArea di request > 1650 sq ft (training ~1515): kemungkinan data drift"

@@ -1,0 +1,11 @@
+$ curl /health  (sebelum)
+{"status":"ok","model_name":"house-prices","model_alias":"champion","model_version":"2","run_id":"14175e98de4541b39b11212174dcf89c","uptime_s":149,"detail":null}
+$ python scripts/rollback.py --reason "demo rollback"
+[OK] ROLLBACK @champion: v2 -> v1
+
+Registry 'house-prices':
+  v1   MAE $15,578   R2 0.905  @champion
+  v2   MAE $15,090   R2 0.908  @challenger @previous
+[OK] API sekarang melayani v1  (cek: http://localhost:8000/health)
+$ curl /health  (sesudah)
+{"status":"ok","model_name":"house-prices","model_alias":"champion","model_version":"1","run_id":"9c50a05a49f54da7b84210ce3527c90c","uptime_s":159,"detail":null}

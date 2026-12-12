@@ -1,0 +1,4 @@
+gbr400-lr0.05-depth3   FINISHED  gate=passed  mae= 15,578 r2=0.905 data_hash=1e18addf81e5 git_sha=unknown
+shallow-gbr10-depth1   FAILED    gate=failed  mae= 43,252 r2=0.262 data_hash=1e18addf81e5 git_sha=unknown
+gbr800-lr0.03-depth3   FINISHED  gate=passed  mae= 15,090 r2=0.908 data_hash=1e18addf81e5 git_sha=unknown
+aliases {'challenger': '2', 'champion': '2', 'previous': '1'}

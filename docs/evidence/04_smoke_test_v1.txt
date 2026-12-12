@@ -1,0 +1,10 @@
+[OK] GET /health 200 
+[OK] model sudah dimuat (version=1, detail=None)
+[OK] melayani v1 
+[OK] POST /predict valid -> 200 & harga masuk akal ($150k-$270k) -> 200 {"predicted_price":194544,"model_version":"1","request_id":"cd857882942f","latency_ms":13.21}
+[OK] response membawa header X-Request-ID 
+[OK] POST /predict kategori tidak dikenal -> 422 -> 422
+[OK] POST /predict tahun tidak konsisten -> 422 -> 422
+[OK] POST /predict field hilang -> 422 + format error JSON -> 422 {"error":"Input tidak valid","detail":[{"field":"GrLivArea","message":"Field required"}],"request_id
+[OK] GET /metrics berisi predictions_total 
+SMOKE TEST LULUS

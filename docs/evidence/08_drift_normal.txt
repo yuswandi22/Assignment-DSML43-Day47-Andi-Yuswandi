@@ -1,0 +1,23 @@
+Referensi: data/train.csv (1460 baris)  vs  sekarang: data/live_normal.csv (400 baris)
+fitur          rata-rata ref -> sekarang          p-value     PSI  status
+----------------------------------------------------------------------------
+OverallQual    6.1 -> 6.0 (-2%)                      0.63   0.010  AMAN
+OverallCond    5.6 -> 5.6 (-0%)                         1   0.006  AMAN
+GrLivArea      1515.5 -> 1455.7 (-4%)                 0.1   0.029  AMAN
+TotalBsmtSF    1057.4 -> 1021.5 (-3%)                0.17   0.031  AMAN
+LotArea        10516.8 -> 9638.2 (-8%)                0.2   0.027  AMAN
+GarageCars     1.8 -> 1.7 (-4%)                     0.093   0.030  AMAN
+FullBath       1.6 -> 1.5 (-2%)                      0.72   0.010  AMAN
+BedroomAbvGr   2.9 -> 2.8 (-1%)                      0.98   0.004  AMAN
+TotRmsAbvGrd   6.5 -> 6.3 (-3%)                      0.11   0.034  AMAN
+Fireplaces     0.6 -> 0.6 (-9%)                      0.68   0.006  AMAN
+YearBuilt      1971.3 -> 1967.4 (-0%)               0.056   0.031  AMAN
+YearRemodAdd   1984.9 -> 1982.2 (-0%)                0.12   0.026  AMAN
+Neighborhood   (modus NAmes -> NAmes)                0.22   0.096  AMAN
+KitchenQual    (modus TA -> TA)                      0.19   0.016  AMAN
+ExterQual      (modus TA -> TA)                      0.79   0.003  AMAN
+CentralAir     (modus Y -> Y)                        0.35   0.003  AMAN
+BldgType       (modus 1Fam -> 1Fam)                  0.82   0.005  AMAN
+----------------------------------------------------------------------------
+Ringkasan: 0 fitur DRIFT, 0 WASPADA  ->  exit code 0
+exit=0

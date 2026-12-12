@@ -1,0 +1,35 @@
+# config.yaml — semua "angka keputusan" ada di SATU tempat, bukan tersebar di kode.
+# Rahasia (password, token, API key) TIDAK BOLEH di sini -> environment variable / .env
+# Nilai bisa di-override lewat environment variable (lihat src/config.py).
+
+project:
+  model_name: house-prices              # nama model di MLflow Model Registry
+  experiment: house-prices-ames         # nama experiment di MLflow Tracking
+
+data:
+  path: data/train.csv                  # Kaggle "House Prices - Advanced Regression Techniques"
+  test_size: 0.2
+  min_rows: 1000                        # validasi: kurang dari ini = berhenti
+  max_null_fraction: 0.05               # validasi: fitur dengan > 5% nilai kosong = berhenti
+  # Preprocessing: buang outlier yang disarankan pembuat dataset (De Cock, 2011):
+  # rumah sangat besar tapi dijual murah (penjualan tidak wajar). Hanya di data training.
+  outlier_min_grlivarea: 4000
+  outlier_max_price: 300000
+
+# Hyperparameter GradientBoostingRegressor. Target dilatih dalam skala log(SalePrice)
+# lalu dikembalikan ke USD (TransformedTargetRegressor) -> error relatif lebih merata.
+model:
+  n_estimators: 400
+  learning_rate: 0.05
+  max_depth: 3
+  subsample: 0.8
+  random_state: 43                      # seed: hasil bisa diulang persis
+
+# Quality gate (lihat README "Kenapa batasnya segitu").
+# Baseline "tebak median" punya MAE ~ $55.500. Model wajib jauh lebih baik dari itu.
+quality_gate:
+  max_mae: 25000                        # USD   (override: env MAX_MAE)
+  min_r2: 0.80                          #       (override: env MIN_R2)
+
+mlflow:
+  tracking_uri: http://localhost:5001   # override: env MLFLOW_TRACKING_URI

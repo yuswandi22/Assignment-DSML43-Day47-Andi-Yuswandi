@@ -1,0 +1,8 @@
+Champion  v1: MAE $15,578  R2 0.905
+Kandidat  v2: MAE $15,090  R2 0.908
+[OK] @champion: v1 -> v2
+
+Registry 'house-prices':
+  v1   MAE $15,578   R2 0.905  @previous
+  v2   MAE $15,090   R2 0.908  @challenger @champion
+[OK] API sekarang melayani v2  (cek: http://localhost:8000/health)

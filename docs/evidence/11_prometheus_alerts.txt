@@ -1,0 +1,6 @@
+alert ApiDown inactive
+alert ModelTidakDimuat inactive
+alert ErrorRateTinggi inactive
+alert LatencyP95Lambat inactive
+alert DriftTahunBangun firing
+alert DriftLuasBangunan firing

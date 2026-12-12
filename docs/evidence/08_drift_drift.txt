@@ -1,0 +1,23 @@
+Referensi: data/train.csv (1460 baris)  vs  sekarang: data/live_drift.csv (394 baris)
+fitur          rata-rata ref -> sekarang          p-value     PSI  status
+----------------------------------------------------------------------------
+OverallQual    6.1 -> 7.5 (+23%)                  2.5e-61   1.733  DRIFT
+OverallCond    5.6 -> 5.0 (-10%)                  2.6e-37   2.603  DRIFT
+GrLivArea      1515.5 -> 1722.3 (+14%)            4.1e-17   0.698  DRIFT
+TotalBsmtSF    1057.4 -> 1325.5 (+25%)            1.7e-26   0.459  DRIFT
+LotArea        10516.8 -> 9867.4 (-6%)              0.078   0.127  WASPADA
+GarageCars     1.8 -> 2.3 (+32%)                  5.3e-22   1.271  DRIFT
+FullBath       1.6 -> 2.0 (+26%)                  6.5e-38   0.817  DRIFT
+BedroomAbvGr   2.9 -> 2.8 (-4%)                      0.37   0.027  AMAN
+TotRmsAbvGrd   6.5 -> 6.8 (+5%)                     0.001   0.081  WASPADA
+Fireplaces     0.6 -> 0.7 (+16%)                  0.00016   0.062  WASPADA
+YearBuilt      1971.3 -> 2004.8 (+2%)            1.4e-165   5.721  DRIFT
+YearRemodAdd   1984.9 -> 2005.2 (+1%)            6.2e-114   4.716  DRIFT
+Neighborhood   (modus NAmes -> NridgHt)           1.1e-77   2.688  DRIFT
+KitchenQual    (modus TA -> Gd)                   1.2e-67   1.624  DRIFT
+ExterQual      (modus TA -> Gd)                   5.8e-86   1.792  DRIFT
+CentralAir     (modus Y -> Y)                     1.3e-06   0.207  WASPADA
+BldgType       (modus 1Fam -> 1Fam)               1.5e-09   0.238  WASPADA
+----------------------------------------------------------------------------
+Ringkasan: 11 fitur DRIFT, 5 WASPADA  ->  exit code 1
+exit=1

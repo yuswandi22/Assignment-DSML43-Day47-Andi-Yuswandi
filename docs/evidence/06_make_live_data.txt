@@ -1,0 +1,9 @@
+Sumber /app/data/test.csv: 1459 baris, 1455 lengkap & valid
+  data/live_normal.csv : 400 baris (sampel acak)
+  data/live_drift.csv  : 394 baris (YearBuilt >= 2000)
+Rata-rata fitur:
+             normal   drift
+GrLivArea    1455.7  1722.3
+OverallQual     6.0     7.5
+YearBuilt    1967.4  2004.8
+GarageCars      1.7     2.3

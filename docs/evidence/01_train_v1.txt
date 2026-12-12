@@ -1,0 +1,16 @@
+23:57:02 INFO    pipeline_started run_name=gbr400-lr0.05-depth3 params={'n_estimators': 400, 'learning_rate': 0.05, 'max_depth': 3, 'subsample': 0.8} max_mae=25000.0 min_r2=0.8
+23:57:02 INFO    data_loaded path=/app/data/train.csv rows=1460 columns=81
+23:57:02 INFO    data_validated rows=1460 checks=6 null_cells=0
+23:57:02 INFO    preprocess_outliers_removed rule=GrLivArea > 4000 & SalePrice < 300000 removed_ids=[524, 1299] rows_before=1460 rows_after=1458
+23:57:02 INFO    preprocess_split train_rows=1166 test_rows=292 test_size=0.2 random_state=43 n_features=17
+23:57:02 INFO    training_started run_id=9c50a05a49f54da7b84210ce3527c90c train_rows=1166
+23:57:03 INFO    training_finished run_id=9c50a05a49f54da7b84210ce3527c90c duration_s=0.54
+23:57:03 INFO    evaluation mae=15577.7092 rmse=22290.4756 r2=0.9052 mape=0.09 baseline_mae=54217.5 baseline_rmse=74347.9511 train_seconds=0.54
+
+Run 'gbr400-lr0.05-depth3': MAE $15,578 | RMSE $22,290 | R2 0.905 | MAPE 9.0%  (baseline median: MAE $54,218)
+23:57:03 INFO    quality_gate_passed mae=15578 r2=0.9052
+Successfully registered model 'house-prices'.
+23:57:08 INFO    model_registered model_name=house-prices version=1 alias=challenger
+[GATE LOLOS] MAE <= $25,000 dan R2 >= 0.8 -> terdaftar sebagai house-prices v1 (@challenger)
+23:57:08 INFO    model_promoted version=1 reason=champion pertama
+             Belum ada champion -> v1 langsung jadi @champion
